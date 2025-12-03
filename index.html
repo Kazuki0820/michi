@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>キャリアコンサルタントミチ | 20代のためのキャリア相談</title>
+    <meta name="description" content="20代の転職・キャリア相談なら「みち」。国家資格キャリアコンサルタントがあなたのモヤモヤを言語化し、納得のいくキャリア設計をサポートします。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                500: '#14b8a6', // Teal
+                600: '#0d9488',
+                700: '#0f766e',
+                900: '#134e4a',
+              },
+              accent: {
+                100: '#ffedd5',
+                500: '#f97316', // Orange for CTA
+                600: '#ea580c',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        /* ナビゲーションバーの高さ分（+余白）スクロール位置をずらす */
+        scroll-padding-top: 5rem; 
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Hide scrollbar for clean aesthetic */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ccc; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #aaa; 
+      }
+      
+      /* Utility classes for modal */
+      .modal-open {
+        overflow: hidden;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+
+
+<style>
+  .cta-section {
+    padding: 48px 20px;
+    background: #f7fdf7;
+    text-align: center;
+  }
+
+  .cta-container {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #222;
+  }
+
+  .cta-text {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: #06c755; /* LINEカラー */
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  }
+
+  .cta-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  /* モバイル最適化 */
+  @media (max-width: 480px) {
+    .cta-title {
+      font-size: 1.4rem;
+    }
+    .cta-button {
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 18px;
+    }
+  }
+</style>
+
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-40 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center text-white font-bold">み</div>
+                <span class="font-bold text-xl tracking-tight text-gray-900">キャリア相談室 ミチ</span>
+            </a>
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+                <a href="#problem" class="hover:text-brand-600 transition-colors">お悩み</a>
+                <a href="#service" class="hover:text-brand-600 transition-colors">サービス内容</a>
+                <a href="#profile" class="hover:text-brand-600 transition-colors">コンサルタント紹介</a>
+            </nav>
+            <button onclick="openModal()" class="inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-accent-500 hover:bg-accent-600 text-white shadow-lg hover:shadow-xl focus:ring-accent-500 px-4 py-2 text-sm">
+                無料相談を予約
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-28 pb-16 lg:pt-36 lg:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                    <div class="text-center lg:text-left order-2 lg:order-1 animate-fade-in">
+                        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-brand-200 text-brand-700 text-sm font-bold mb-8 shadow-sm">
+                            <span class="flex h-2.5 w-2.5 rounded-full bg-accent-500 mr-2 animate-pulse"></span>
+                            20代のキャリア相談満足度 98%
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.2] mb-6 tracking-tight">
+                            そのモヤモヤ、<br />
+                            <span class="text-brand-600 relative inline-block">
+                                プロと話して
+                                <span class="absolute bottom-1 left-0 w-full h-3 bg-brand-200/50 -z-10 skew-x-12"></span>
+                            </span>
+                            <br/>
+                            スッキリしませんか？
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-600 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                            今の仕事、本当に合ってる？<br/>
+                            キャリアコンサルタント「みち」が、<br class="hidden sm:block"/>
+                            あなたの言葉にならない不安を一緒に言語化します。<br/>
+                            <span class="font-bold text-brand-600">AIにはできない、心を通わせる対話を。</span>
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-col gap-4 justify-center lg:justify-start max-w-md mx-auto lg:mx-0">
+                            <button onclick="openModal()" class="group w-full inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-accent-500 hover:bg-accent-600 text-white shadow-xl shadow-accent-500/20 py-4 text-lg">
+                                無料相談を予約する
+                                <!-- ArrowRight Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                            <p class="text-xs text-center text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                所要時間：1分で入力完了
+                            </p>
+                        </div>
+                        
+                        <div class="mt-10 pt-8 border-t border-gray-100 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-3 text-sm font-medium text-gray-600">
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>無理な勧誘なし</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>完全オンライン</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>土日祝・夜間も対応</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative order-1 lg:order-2">
+                        <!-- Decorative blobs -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-brand-100 to-accent-100 rounded-full blur-3xl opacity-60"></div>
+                        
+                        <div class="relative transform hover:scale-[1.01] transition-transform duration-500">
+                            <img 
+                                src="miti2.jpeg" 
+                                alt="Consultant listening" 
+                                class="relative rounded-3xl shadow-2xl w-full object-cover h-[350px] sm:h-[450px] lg:h-[550px] z-10 border-4 border-white"
+                            />
+                            
+                            <!-- Floating Card 1 -->
+                            <div class="absolute top-8 -left-4 sm:-left-12 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-gray-100 z-20 animate-bounce-slow">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">相談実績</p>
+                                        <p class="text-lg font-bold text-gray-800">1,000名以上</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Card 2 -->
+                            <div class="absolute bottom-10 -right-4 sm:-right-8 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-gray-100 z-20 max-w-[200px] sm:max-w-xs">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-brand-100 flex-shrink-0 flex items-center justify-center text-brand-600 mt-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-gray-800 mb-1">心が軽くなりました！</p>
+                                        <p class="text-[10px] text-gray-500 leading-tight">自分の強みが分かって自信がつきました (24歳 女性)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Section -->
+        <section id="problem" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-brand-600 font-bold tracking-wider text-sm uppercase">Check List</span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">こんな「モヤモヤ」<br class="sm:hidden"/>抱えていませんか？</h2>
+                    <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-100 shadow-sm">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <!-- Checklist Items -->
+                            <div class="flex items-start bg-white p-4 rounded-xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-gray-700 font-medium leading-snug">今の仕事にやりがいを感じられず、毎日が辛い</p>
+                            </div>
+                            <div class="flex items-start bg-white p-4 rounded-xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-gray-700 font-medium leading-snug">周りの友人と比べて、自分だけ取り残されている気がする</p>
+                            </div>
+                            <div class="flex items-start bg-white p-4 rounded-xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-gray-700 font-medium leading-snug">「強み」や「やりたいこと」が分からず、転職に踏み出せない</p>
+                            </div>
+                            <div class="flex items-start bg-white p-4 rounded-xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-gray-700 font-medium leading-snug">上司や人間関係の悩みで、会社に行くのが憂鬱</p>
+                            </div>
+                            <div class="flex items-start bg-white p-4 rounded-xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                </div>
+                                <p class="ml-3 text-gray-700 font-medium leading-snug">将来のビジョンが見えず、ただ年をとるのが怖い</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-brand-200 rounded-2xl transform rotate-3"></div>
+                            <div class="relative bg-white p-6 rounded-2xl shadow-lg text-center">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                                    一人で悩んでいても、<br/>
+                                    <span class="text-accent-500 text-2xl">答え</span>は出にくいもの。
+                                </h3>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                    自分のことは、自分が一番わからないものです。<br/>
+                                    客観的なプロの視点が入るだけで、<br/>
+                                    驚くほど視界が晴れることがあります。
+                                </p>
+                                <p class="text-brand-600 font-bold">
+                                    まずは「話す」ことから始めませんか？
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="service" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-brand-50">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">「ミチ」だからできること</h2>
+                    <p class="text-gray-600">マニュアル通りの対応はしません。<br/>あなただけの正解を一緒に探します。</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 group">
+                        <div class="w-14 h-14 bg-gradient-to-br from-brand-400 to-brand-600 rounded-xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-6 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">徹底的な自己分析</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm text-justify">
+                            ツールやAI任せの分析ではありません。対話を通じてあなたの過去を深掘りし、本人も気づいていない「本当の強み」や「価値観」を言語化します。
+                        </p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 group">
+                        <div class="w-14 h-14 bg-gradient-to-br from-brand-400 to-brand-600 rounded-xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-6 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">キャリア設計図の作成</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm text-justify">
+                            「とりあえず転職」は推奨しません。5年後・10年後の理想像から逆算し、今どのような選択をすべきか、具体的なロードマップを描きます。
+                        </p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 group">
+                        <div class="w-14 h-14 bg-gradient-to-br from-brand-400 to-brand-600 rounded-xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-6 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">100%味方のパートナー</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm text-justify">
+                            企業への紹介料で稼ぐ人材紹介会社とは違い、あなたの利益を最優先します。現職に残る選択肢も含め、フラットに助言できるのが強みです。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
+                    <div class="grid md:grid-cols-2">
+                        <div class="h-64 md:h-auto relative">
+                            <img 
+                                src="miti.jpg" 
+                                alt="Consultant Michi" 
+                                class="absolute inset-0 w-full h-full object-cover"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:hidden"></div>
+                            <div class="absolute bottom-4 left-4 text-white md:hidden">
+                                <p class="text-sm font-light">国家資格キャリアコンサルタント</p>
+                                <h3 class="text-2xl font-bold">ミチ</h3>
+                            </div>
+                        </div>
+                        <div class="p-8 md:p-12 flex flex-col justify-center">
+                            <div class="hidden md:block mb-6">
+                                <p class="text-brand-600 font-medium mb-1">国家資格キャリアコンサルタント</p>
+                                <h3 class="text-3xl font-bold text-gray-900">ミチ</h3>
+                            </div>
+                            
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">
+                                「なんとなく」で会社を辞める前に、<br/>
+                                一度立ち止まってお話ししませんか？
+                            </h4>
+                            
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                私自身、20代の頃は2度の短期離職を経験し、「自分には何もない」と悩んだ時期がありました。
+                            </p>
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                しかし、正しい自己分析とキャリア設計を行うことで、強みを活かせる仕事に出会うことができました。
+                                この経験から、同じ悩みを持つ20代の方々の力になりたいと思い、キャリアコンサルタントとして活動しています。
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                あなたの「わからなさ」を否定しません。まずは一緒に、心の霧を晴らしていきましょう。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">相談者さまの声</h2>
+                    <p class="text-gray-600">自分らしいキャリアを見つけた方々</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Voice 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/100/100?random=3" alt="User" class="w-12 h-12 rounded-full mr-4 object-cover" />
+                            <div>
+                                <p class="font-bold text-gray-900">24歳</p>
+                                <p class="text-xs text-brand-600 font-medium">事務職 → IT営業</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            "「自分には事務しかない」と思い込んでいましたが、ミチさんとの対話で「人と話して課題を解決すること」が好きだと気づき、営業職へ転職。年収も上がり、毎日が充実しています。"
+                        </p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                    <!-- Voice 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/100/100?random=4" alt="User" class="w-12 h-12 rounded-full mr-4 object-cover" />
+                            <div>
+                                <p class="font-bold text-gray-900">27歳</p>
+                                <p class="text-xs text-brand-600 font-medium">公務員 → Webマーケター</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            "安定を捨てるのが怖くて動けずにいました。ミチさんはリスクも含めてフラットに相談に乗ってくれ、副業から始めるプランを提案してくれました。おかげで自信を持ってキャリアチェンジできました。"
+                        </p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                    <!-- Voice 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/100/100?random=5" alt="User" class="w-12 h-12 rounded-full mr-4 object-cover" />
+                            <div>
+                                <p class="font-bold text-gray-900">23歳</p>
+                                <p class="text-xs text-brand-600 font-medium">第二新卒</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            "入社1年目で辞めたくなり相談しました。すぐに辞めるのではなく、今の環境で何を得てから次に進むべきかを戦略的にアドバイスいただけて、冷静になれました。"
+                        </p>
+                        <div class="flex mt-4 text-yellow-400">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="bg-brand-900 py-20 px-4 text-center text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    あなたのキャリアの「正解」を、<br/>一緒に見つけにいきませんか？
+                </h2>
+                <p class="text-brand-100 mb-10 text-lg">
+                    毎月5名様限定で無料相談を実施しています。<br/>
+                    枠が埋まる前に、まずはお気軽にご連絡ください。
+                </p>
+                <button onclick="openModal()" class="inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-accent-500 hover:bg-accent-600 text-white shadow-lg hover:shadow-xl focus:ring-accent-500 px-8 py-4 text-lg min-w-[280px]">
+                    無料相談を今すぐ予約する
+                </button>
+            </div>
+        </section>
+
+        <!-- Legal & Privacy Section -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 text-sm text-gray-600">
+                
+                <!-- Operator Info -->
+                <div id="legal">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">運営者情報（特定商取引法に基づく表記）</h3>
+                    <dl class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                            <dt class="font-bold text-gray-700">屋号</dt>
+                            <dd class="sm:col-span-2">キャリア相談室 ミチ</dd>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                            <dt class="font-bold text-gray-700">代表者</dt>
+                            <dd class="sm:col-span-2">新山 ミチ</dd>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                            <dt class="font-bold text-gray-700">所在地</dt>
+                            <dd class="sm:col-span-2">大阪府堺市東区西野2丁目</dd>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                            <dt class="font-bold text-gray-700">連絡先</dt>
+                            <dd class="sm:col-span-2">jyoseisodan.michiluce@gmail.com<br/>※原則としてメールにてお問い合わせください。</dd>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                            <dt class="font-bold text-gray-700">販売価格</dt>
+                            <dd class="sm:col-span-2">無料相談：0円<br/>有料プラン：別途お見積もり（ご希望の方のみ）</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Privacy Policy -->
+                <div id="privacy">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">プライバシーポリシー</h3>
+                    <div class="space-y-4 leading-relaxed">
+                        <p>
+                            <strong>1. 個人情報の収集</strong><br/>
+                            当方は、お問い合わせや相談のご予約時に、お名前、メールアドレス等の個人情報をご提供いただきます。
+                        </p>
+                        <p>
+                            <strong>2. 利用目的</strong><br/>
+                            ご提供いただいた個人情報は、以下の目的のみに利用いたします。<br/>
+                            ・相談業務の遂行およびご連絡<br/>
+                            ・サービス向上のための統計分析（個人を特定しない形での利用）
+                        </p>
+                        <p>
+                            <strong>3. 第三者への提供</strong><br/>
+                            法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。
+                        </p>
+                        <p>
+                            <strong>4. 安全管理</strong><br/>
+                            個人情報の漏洩、滅失を防ぐため、適切な安全管理措置を講じます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-12 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p class="mb-4">© 2024 Career Consultant Michi. All rights reserved.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#privacy" class="hover:text-gray-800 transition-colors">プライバシーポリシー</a>
+                <a href="#legal" class="hover:text-gray-800 transition-colors">特定商取引法に基づく表記</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] md:hidden z-30 flex items-center justify-between gap-4">
+        <div class="text-xs font-bold text-gray-500">
+            <span class="block text-brand-600">残り枠わずか</span>
+            まずは無料相談から
+        </div>
+        <button onclick="openModal()" class="flex-1 inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-accent-500 hover:bg-accent-600 text-white py-3 text-sm">
+           無料相談を予約する
+        </button>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Overlay -->
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" onclick="closeModal()" aria-hidden="true"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Content -->
+            <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                
+                <div class="absolute top-0 right-0 pt-4 pr-4">
+                    <button onclick="closeModal()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none">
+                        <span class="sr-only">Close</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+
+                <!-- Form View -->
+                <div id="modalFormView" class="px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="text-center sm:text-left mb-6">
+                        <h3 class="text-2xl leading-6 font-bold text-gray-900" id="modal-title">
+                            無料相談のご予約
+                        </h3>
+                        <p class="mt-2 text-sm text-gray-500">
+                            まずは30分、気軽にお話ししましょう。無理な勧誘は一切ありません。
+                        </p>
+                    </div>
+                    
+                    <form onsubmit="submitForm(event)" class="space-y-4">
+                        <div>
+                            <label htmlFor="name" class="block text-sm font-medium text-gray-700">お名前</label>
+                            <input
+                                type="text"
+                                name="name"
+                                id="name"
+                                required
+                                class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand-500 focus:border-brand-500 sm:text-sm p-3 border"
+                                placeholder="山田 花子"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="email" class="block text-sm font-medium text-gray-700">メールアドレス</label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                required
+                                class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand-500 focus:border-brand-500 sm:text-sm p-3 border"
+                                placeholder="hanako@example.com"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="concern" class="block text-sm font-medium text-gray-700">現在のお悩み（任意）</label>
+                            <textarea
+                                name="concern"
+                                id="concern"
+                                rows="3"
+                                class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand-500 focus:border-brand-500 sm:text-sm p-3 border"
+                                placeholder="転職するか迷っている、自分の強みが知りたい、など"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="mt-5 sm:mt-6">
+                            <button 
+                                id="submitButton"
+                                type="submit" 
+                                class="w-full inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-accent-500 hover:bg-accent-600 text-white shadow-lg py-3 text-base"
+                            >
+                                無料相談を予約する
+                            </button>
+                            <p class="mt-3 text-xs text-center text-gray-400">
+                                ご入力いただいた情報は、相談対応以外の目的には使用しません。
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success View (Hidden by default) -->
+                <div id="modalSuccessView" class="hidden p-10 text-center">
+                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">ご予約ありがとうございます！</h3>
+                    <p class="text-gray-500 mb-8">
+                        内容を確認の上、担当より24時間以内にメールにて日程調整のご連絡を差し上げます。<br/>
+                        みちとお話しできるのを楽しみにしています。
+                    </p>
+                    <button onclick="closeModal()" class="w-full inline-flex items-center justify-center rounded-full font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 border-2 border-brand-600 text-brand-600 hover:bg-brand-50 py-3 text-base">
+                        トップに戻る
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Modal functions
+        function openModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            
+            // Reset modal state after short delay
+            setTimeout(() => {
+                document.getElementById('modalFormView').classList.remove('hidden');
+                document.getElementById('modalSuccessView').classList.add('hidden');
+                document.getElementById('submitButton').textContent = '無料相談を予約する';
+                document.getElementById('submitButton').disabled = false;
+                // Clear form
+                document.querySelector('form').reset();
+            }, 300);
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitButton');
+            submitBtn.textContent = '送信中...';
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('modalFormView').classList.add('hidden');
+                document.getElementById('modalSuccessView').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
